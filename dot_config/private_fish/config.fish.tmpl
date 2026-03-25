@@ -4,6 +4,8 @@ fish_add_path /opt/homebrew/bin
 
 {{ end -}}
 if status is-interactive
+  # Set the colour scheme
+  fish_config theme choose default-rgb
   # Set up the starship prompt
   function starship_transient_prompt_func
     starship module character
