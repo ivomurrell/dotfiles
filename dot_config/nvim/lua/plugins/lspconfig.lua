@@ -107,5 +107,6 @@ return {
     })
     vim.lsp.enable('r_language_server')
     vim.lsp.enable('eslint')
+    vim.lsp.enable('biome')
   end
 } -- Collection of configurations for the built-in LSP client
