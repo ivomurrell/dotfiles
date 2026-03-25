@@ -20,7 +20,7 @@ vim.opt.winborder = 'rounded'
 vim.opt.completeopt:append({ 'fuzzy', 'noinsert', 'preview' })
 vim.cmd [[colorscheme tokyonight-storm]]
 
-vim.diagnostic.config({ virtual_lines = true })
+vim.diagnostic.config({ virtual_text = true })
 
 vim.api.nvim_create_augroup('numbertoggle', { clear = true })
 vim.api.nvim_create_autocmd({ 'BufEnter', 'FocusGained', 'InsertLeave', 'WinEnter' }, {
