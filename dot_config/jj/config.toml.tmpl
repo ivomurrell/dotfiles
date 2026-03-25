@@ -26,7 +26,7 @@ la = ["log-all"]
 new-trunk = ["new", "trunk()"]
 nt = ["new-trunk"]
 remain = ["rebase", "-d", "trunk()"]
-tug = ["bookmark", "move", "--from", "heads(::@- & bookmarks())", "--to"]
+tug = ["bookmark", "advance"]
 
 [templates]
 draft_commit_description = '''
@@ -60,6 +60,7 @@ truncate_end(truncate_length, short_description) ++ if(short_description.len() >
 
 [revsets]
 log = "ancestors(immutable_heads()..(heads(~wip())), 2) | @ | trunk()"
+bookmark-advance-to = "@-"
 
 [revset-aliases]
 'wip()' = 'description(glob-i:"{stash,wip}:*")'
