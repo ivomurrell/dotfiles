@@ -59,7 +59,6 @@ return {
 	},                                        -- Show surrounding functions when occluded
 	'folke/tokyonight.nvim',                  -- Colour scheme that supports other plugins
 	'tpope/vim-sleuth',                       -- Detect indentation
-	'tpope/vim-unimpaired',                   -- [ and ] shortcuts
 	'tpope/vim-obsession',                    -- Automatically save session
 	{ 'tpope/vim-fugitive', enabled = false }, -- Git plugin
 	{ 'tpope/vim-rhubarb',  enabled = false }, -- GitHub support for fugitive.vim
