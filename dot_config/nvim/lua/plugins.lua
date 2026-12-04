@@ -8,47 +8,41 @@ return {
 	}, -- show LSP loading progress
 	{
 		'nvim-treesitter/nvim-treesitter',
-		dependencies = {
-			'nvim-treesitter/nvim-treesitter-textobjects', -- Add treesitter groups as textobjects
-		},
+		branch = 'main',
 		lazy = true,
 		build = ':TSUpdate',
 		config = function()
-			require('nvim-treesitter.configs').setup {
-				ensure_installed = { "typescript", "javascript", "lua", "rust" },
-				auto_install = true,
-				highlight = {
-					enable = true
-				},
-				textobjects = {
-					select = {
-						enable = true,
-						-- Automatically jump forward to textobj, similar to targets.vim
-						lookahead = true,
-						keymaps = {
-							-- You can use the capture groups defined in textobjects.scm
-							["av"] = "@assignment.outer",
-							["iv"] = "@assignment.inner",
-							["as"] = "@statement.outer",
-							["a?"] = "@conditional.outer",
-							["i?"] = "@conditional.inner",
-							["af"] = "@function.outer",
-							["if"] = "@function.inner",
-							["ac"] = "@class.outer",
-							["ic"] = "@class.inner",
-							["ia"] = "@parameter.inner",
-							["aa"] = "@parameter.outer",
-							["i/"] = "@regex.inner",
-							["a/"] = "@regex.outer",
-						},
-					}
-				},
-				matchup = {
-					enable = true
-				}
-			}
+			require('nvim-treesitter').install { "typescript", "javascript", "lua", "rust" }
 		end
 	}, -- Better/faster syntax highlighting with treesitter
+	{
+		'nvim-treesitter/nvim-treesitter-textobjects',
+		branch = 'main',
+		lazy = true,
+		opts = {
+			select = {
+				enable = true,
+				-- Automatically jump forward to textobj, similar to targets.vim
+				lookahead = true,
+				keymaps = {
+					-- You can use the capture groups defined in textobjects.scm
+					["av"] = "@assignment.outer",
+					["iv"] = "@assignment.inner",
+					["as"] = "@statement.outer",
+					["a?"] = "@conditional.outer",
+					["i?"] = "@conditional.inner",
+					["af"] = "@function.outer",
+					["if"] = "@function.inner",
+					["ac"] = "@class.outer",
+					["ic"] = "@class.inner",
+					["ia"] = "@parameter.inner",
+					["aa"] = "@parameter.outer",
+					["i/"] = "@regex.inner",
+					["a/"] = "@regex.outer",
+				},
+			}
+		}
+	},
 	{
 		'nvim-treesitter/nvim-treesitter-context',
 		dependencies = {
